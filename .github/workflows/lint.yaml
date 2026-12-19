@@ -1,0 +1,29 @@
+---
+name: Lint
+
+# yamllint disable-line rule:truthy
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  addon-linter:
+    name: Add-on linter (${{ matrix.addon }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        addon: [signal_messenger]
+    steps:
+      - name: ⤵️ Check out code
+        uses: actions/checkout@v4
+      - name: 🚀 Run add-on linter
+        uses: frenck/action-addon-linter@v2.21.3
+        with:
+          community: false
+          path: "./${{ matrix.addon }}"

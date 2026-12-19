@@ -6,6 +6,13 @@ on:
   repository_dispatch:
     types: ["update"]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: repository-updater
+  cancel-in-progress: false
+
 jobs:
   publish:
     name: Publish add-on update
