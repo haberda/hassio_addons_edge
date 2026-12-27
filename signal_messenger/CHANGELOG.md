@@ -1,4 +1,16 @@
 # Changelog since 0.102.0
+- Merge pull request #272 from haberda/feat/attachment-retention
+
+feat: add optional attachment retention 
+- feat: add optional attachment retention
+
+- Add ATTACHMENT_RETENTION_DAYS, off by default. When set, a new s6 service
+  deletes older files in /config/attachments at startup and then daily.
+- Log only the file count and space freed, never file names.
+- Note in the web UI and docs that deleting an account's local data leaves
+  its attachments behind.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> 
 - Merge pull request #271 from haberda/feat/account-removal
 
 feat: add account unlinking and local data deletion 
