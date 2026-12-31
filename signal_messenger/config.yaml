@@ -1,6 +1,6 @@
 name: Signal Messenger
 url: https://github.com/haberda/signal-addon
-version: c2172fd
+version: 7cd85d4
 slug: signal_messenger
 arch:
 - aarch64
